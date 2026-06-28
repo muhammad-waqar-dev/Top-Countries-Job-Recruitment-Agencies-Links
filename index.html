@@ -44,6 +44,17 @@
   .credit b{font-weight:800}
   .credit .heart{color:#ff3b3b; font-size:15px; display:inline-block; animation:beat 1.3s ease-in-out infinite}
   @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+  /* Like button */
+  .likeBtn{display:inline-flex; align-items:center; gap:7px; cursor:pointer;
+    background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.22); color:#fff;
+    border-radius:999px; padding:7px 15px; font-size:13px; font-weight:800; letter-spacing:.01em;
+    backdrop-filter:blur(4px); transition:all .15s; font-family:inherit;}
+  .likeBtn:hover{background:rgba(255,255,255,.22); transform:translateY(-1px)}
+  .likeBtn:active{transform:scale(.95)}
+  .likeBtn .thumb{font-size:15px; line-height:1; transition:transform .2s}
+  .likeBtn .lbl{opacity:.85; font-weight:600}
+  .likeBtn.liked{background:#2563eb; border-color:#3b82f6; box-shadow:0 2px 10px rgba(37,99,235,.4)}
+  .likeBtn.liked .thumb{transform:scale(1.18) rotate(-8deg)}
   .prayer{margin:0; font-size:12px; font-style:italic; color:#cbd5e1; text-align:right; max-width:250px; line-height:1.35}
   .prayer .dua{font-style:normal}
   @media (max-width:720px){
@@ -164,6 +175,9 @@
 <header>
   <div class="wrap">
     <div class="topright">
+      <button id="likeBtn" class="likeBtn" type="button" title="Like this site" aria-label="Like this site">
+        <span class="thumb">&#128077;</span> <span class="lbl">Like</span> <span id="likeCount">…</span>
+      </button>
       <a class="credit" href="https://www.linkedin.com/in/muhammad-waqar-dev/" target="_blank" rel="noopener" title="Connect with Muhammad Waqar on LinkedIn">
         Made with <span class="heart">&#10084;</span> by <b>Muhammad Waqar</b>
       </a>
@@ -637,6 +651,58 @@ function init(){
   renderAll();
 }
 init();
+
+/* ---------- LIKE BUTTON (count persisted in Supabase) ---------- */
+/* Get these two values from: Supabase dashboard -> Project Settings -> API.
+   The anon key is a PUBLIC/publishable key — safe in the browser as long as
+   Row Level Security is enabled on the table (see README / setup SQL).        */
+const SUPABASE_URL = "https://YOUR-PROJECT-REF.supabase.co";
+const SUPABASE_ANON_KEY = "YOUR-PUBLIC-ANON-KEY";
+
+(function initLikes(){
+  const btn = document.getElementById("likeBtn");
+  const out = document.getElementById("likeCount");
+  if(!btn) return;
+  const LIKED_KEY = "tja_liked_v1";
+  const configured = !SUPABASE_URL.includes("YOUR-PROJECT") && !SUPABASE_ANON_KEY.includes("YOUR-PUBLIC");
+
+  const fmt = n => (n >= 1000 ? (n/1000).toFixed(n % 1000 >= 100 ? 1 : 0) + "k" : String(n));
+
+  function api(path, opts){
+    return fetch(SUPABASE_URL + "/rest/v1/" + path, Object.assign({
+      headers:{
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: "Bearer " + SUPABASE_ANON_KEY,
+        "Content-Type": "application/json"
+      }
+    }, opts || {}));
+  }
+
+  async function load(){
+    if(!configured){ out.textContent = "0"; return; }
+    try{
+      const r = await api("site_stats?id=eq.1&select=likes");
+      const d = await r.json();
+      out.textContent = fmt((d[0] && d[0].likes) || 0);
+    }catch(e){ out.textContent = "–"; }
+  }
+
+  async function like(){
+    if(localStorage.getItem(LIKED_KEY)) return;   // one like per browser
+    localStorage.setItem(LIKED_KEY, "1");
+    btn.classList.add("liked");
+    if(!configured) return;
+    try{
+      const r = await api("rpc/increment_likes", { method:"POST", body:"{}" });
+      const n = await r.json();
+      out.textContent = fmt(typeof n === "number" ? n : ((n && n.likes) || 0));
+    }catch(e){ load(); }
+  }
+
+  if(localStorage.getItem(LIKED_KEY)) btn.classList.add("liked");
+  btn.addEventListener("click", like);
+  load();
+})();
 </script>
 
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f8157cc16ff5403f8209446ab5b51fd2"}'></script><!-- End Cloudflare Web Analytics -->
