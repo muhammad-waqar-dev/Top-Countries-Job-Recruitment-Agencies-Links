@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:www.roberthalf.com)",
+      "WebFetch(domain:www.randstad.ca)",
+      "WebFetch(domain:www.adecco.ca)",
+      "WebFetch(domain:www.hays.ca)"
+    ]
+  }
+}

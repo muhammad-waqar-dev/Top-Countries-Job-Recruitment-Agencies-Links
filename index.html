@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Top Job & Recruitment Agencies — by Country</title>
+<style>
+  :root{
+    --bg:#0f172a; --bg2:#111c33; --panel:#ffffff; --ink:#0f172a; --muted:#64748b;
+    --line:#e2e8f0; --brand:#2563eb; --brand2:#1d4ed8; --accent:#0ea5e9;
+    --chip:#eef2ff; --ok:#16a34a; --soft:#f8fafc; --shadow:0 10px 30px rgba(2,8,23,.10);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); background:var(--soft); line-height:1.5; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--brand); text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* Header */
+  header{
+    position:relative;
+    background:linear-gradient(135deg,var(--bg) 0%,var(--bg2) 55%,#16325c 100%);
+    color:#fff; padding:34px 20px 26px;
+  }
+  .wrap{max-width:1280px; margin:0 auto}
+
+  /* Author credit (top-right) */
+  .topright{
+    position:absolute; top:16px; right:20px; z-index:5;
+    display:flex; flex-direction:column; align-items:flex-end; gap:7px;
+  }
+  .credit{
+    display:inline-flex; align-items:center; gap:6px;
+    background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.20);
+    border-radius:999px; padding:7px 14px; color:#fff !important; font-size:13px; font-weight:600;
+    backdrop-filter:blur(4px); transition:all .15s; white-space:nowrap;
+  }
+  .credit:hover{background:rgba(255,255,255,.22); text-decoration:none; transform:translateY(-1px)}
+  .credit b{font-weight:800}
+  .credit .heart{color:#ff3b3b; font-size:15px; display:inline-block; animation:beat 1.3s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+  .prayer{margin:0; font-size:12px; font-style:italic; color:#cbd5e1; text-align:right; max-width:250px; line-height:1.35}
+  .prayer .dua{font-style:normal}
+  @media (max-width:720px){
+    .topright{position:static; align-items:flex-start; margin-bottom:14px}
+    .prayer{text-align:left}
+  }
+  header h1{margin:0 0 6px; font-size:28px; font-weight:800; letter-spacing:-.02em}
+  header p{margin:0; color:#cbd5e1; max-width:760px; font-size:15px}
+  .stats{display:flex; gap:18px; flex-wrap:wrap; margin-top:18px}
+  .stat{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); border-radius:12px; padding:10px 16px}
+  .stat b{display:block; font-size:20px; line-height:1.1}
+  .stat span{font-size:12px; color:#cbd5e1; text-transform:uppercase; letter-spacing:.05em}
+
+  /* Toolbar */
+  .toolbar{position:sticky; top:0; z-index:30; background:rgba(248,250,252,.92);
+    backdrop-filter:blur(8px); border-bottom:1px solid var(--line); padding:14px 20px}
+  .toolbar .wrap{display:flex; gap:14px; align-items:center; flex-wrap:wrap}
+  .search{flex:1; min-width:240px; position:relative}
+  .search input{
+    width:100%; padding:11px 14px 11px 40px; border:1px solid var(--line); border-radius:10px;
+    font-size:15px; background:#fff; outline:none; transition:border .15s,box-shadow .15s;
+  }
+  .search input:focus{border-color:var(--brand); box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+  .search svg{position:absolute; left:13px; top:50%; transform:translateY(-50%); color:var(--muted)}
+  .hint{font-size:13px; color:var(--muted)}
+
+  /* Tabs */
+  .tabsZone{padding:16px 20px 0}
+  .regionRow{display:flex; gap:26px; flex-wrap:wrap; margin-bottom:6px}
+  .region{flex:1; min-width:260px}
+  .region h3{
+    margin:0 0 8px; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted); display:flex; align-items:center; gap:8px;
+  }
+  .region h3::after{content:""; flex:1; height:1px; background:var(--line)}
+  .tabs{display:flex; gap:8px; flex-wrap:wrap}
+  .tab{
+    display:inline-flex; align-items:center; gap:8px; cursor:pointer; user-select:none;
+    background:#fff; border:1px solid var(--line); border-radius:999px; padding:8px 14px;
+    font-size:14px; font-weight:600; color:#334155; transition:all .15s; box-shadow:0 1px 2px rgba(2,8,23,.04);
+  }
+  .tab .flag{font-size:16px}
+  .tab .cnt{background:var(--chip); color:var(--brand2); font-size:12px; font-weight:700;
+    border-radius:999px; padding:1px 8px; min-width:22px; text-align:center}
+  .tab:hover{border-color:#c7d2fe; transform:translateY(-1px)}
+  .tab.active{background:var(--brand); border-color:var(--brand); color:#fff}
+  .tab.active .cnt{background:rgba(255,255,255,.22); color:#fff}
+
+  /* Panel + table */
+  main{padding:20px}
+  .panelHead{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin:8px 0 14px}
+  .panelHead h2{margin:0; font-size:22px; font-weight:800}
+  .panelHead .cities{font-size:13px; color:var(--muted)}
+  .tableCard{background:var(--panel); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); overflow:hidden}
+  .scroll{overflow-x:auto}
+  table{width:100%; border-collapse:collapse; min-width:880px}
+  thead th{
+    position:sticky; top:0; background:#f1f5f9; text-align:left; font-size:12px; letter-spacing:.04em;
+    text-transform:uppercase; color:#475569; padding:12px 14px; border-bottom:1px solid var(--line); white-space:nowrap;
+  }
+  tbody td{padding:13px 14px; border-bottom:1px solid #f1f5f9; vertical-align:top; font-size:14px}
+  tbody tr:hover{background:#f8fbff}
+  tbody tr:last-child td{border-bottom:0}
+  .idx{color:var(--muted); font-variant-numeric:tabular-nums; width:38px}
+  .agency{font-weight:700; color:var(--ink)}
+  .spec{display:inline-block; margin-top:3px; font-size:12px; color:#475569; background:#f1f5f9;
+    border-radius:6px; padding:1px 7px}
+  .loc{color:#334155; white-space:nowrap}
+  .web a{font-weight:600; word-break:break-word}
+
+  .socials{display:flex; gap:6px; flex-wrap:wrap}
+  .badge{
+    display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:600;
+    border-radius:7px; padding:3px 8px; border:1px solid var(--line); background:#fff; color:#334155;
+  }
+  .badge:hover{text-decoration:none; border-color:#c7d2fe; background:#f5f8ff}
+  .badge.li{color:#0a66c2; border-color:#cfe0f5; background:#f0f6fd}
+  .badge.in{color:#2557a7; border-color:#cfdcf2; background:#f1f5fc}
+  .badge.xg{color:#0698a0; border-color:#c9eef0; background:#effbfb}
+  .badge.ig{color:#c13584; border-color:#f4d3e7; background:#fdf2f8}
+  .badge.fb{color:#1877f2; border-color:#cfe0fb; background:#f0f6ff}
+  .badge.tw{color:#111; border-color:#e2e8f0; background:#f8fafc}
+  .email a{font-weight:600}
+  .none{color:#94a3b8; font-style:italic}
+
+  .empty{padding:40px; text-align:center; color:var(--muted)}
+
+  /* Popular local platforms */
+  .platforms{background:linear-gradient(135deg,#eff6ff,#f5f3ff); border:1px solid #dbe6fb;
+    border-radius:14px; padding:14px 16px; margin-bottom:16px}
+  .platforms .pl-title{font-size:13px; font-weight:700; color:#1e40af; margin-bottom:10px;
+    display:flex; align-items:center; gap:8px}
+  .platforms .pl-title small{font-weight:500; color:#64748b}
+  .pl-chips{display:flex; flex-wrap:wrap; gap:8px}
+  .pchip{display:inline-flex; align-items:center; gap:6px; background:#fff; border:1px solid #cdddf2;
+    border-radius:999px; padding:6px 13px; font-size:13px; font-weight:600; color:#1d4ed8; transition:all .15s}
+  .pchip:hover{text-decoration:none; background:#1d4ed8; color:#fff; border-color:#1d4ed8; transform:translateY(-1px)}
+  .pchip.top{border-color:#fcd34d}
+  .pchip .star{font-size:12px; line-height:1; color:#f59e0b}
+  .pchip.top:hover .star{color:#fff}
+
+  footer{padding:26px 20px 50px; color:var(--muted); font-size:13px}
+  footer .wrap{border-top:1px solid var(--line); padding-top:18px}
+  footer b{color:#334155}
+  .disc{background:#fffbeb; border:1px solid #fde68a; color:#92400e; border-radius:10px;
+    padding:12px 14px; font-size:13px; margin-top:12px}
+
+  @media (max-width:640px){
+    header h1{font-size:22px}
+    .panelHead h2{font-size:18px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="topright">
+      <a class="credit" href="https://www.linkedin.com/in/muhammad-waqar/" target="_blank" rel="noopener" title="Connect with Muhammad Waqar on LinkedIn">
+        Made with <span class="heart">&#10084;</span> by <b>Muhammad Waqar</b>
+      </a>
+      <p class="prayer">Remember me in your good prayers <span class="dua">🤲</span> — hope you got the job!</p>
+    </div>
+    <h1>🌍 Top Job & Recruitment Agencies — by Country</h1>
+    <p>Curated directory of leading recruitment / staffing agencies that help job seekers across the GCC, the Americas, Europe and Oceania. Click a country to view its agencies, then use the search box to filter by name, city or specialization.</p>
+    <div class="stats">
+      <div class="stat"><b id="stCountries">12</b><span>Countries</span></div>
+      <div class="stat"><b id="stAgencies">0</b><span>Agencies</span></div>
+      <div class="stat"><b id="stRegions">4</b><span>Regions</span></div>
+      <div class="stat"><b>2026-06-28</b><span>Last updated</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search" type="search" placeholder="Search agency, city or specialization in the selected country…" />
+    </div>
+    <span class="hint" id="resultHint"></span>
+  </div>
+</div>
+
+<div class="tabsZone">
+  <div class="wrap">
+    <div class="regionRow" id="regions"></div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <div class="panelHead">
+      <h2 id="panelTitle"></h2>
+      <span class="cities" id="panelCities"></span>
+    </div>
+    <div class="platforms" id="platforms"></div>
+    <div class="tableCard">
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th class="idx">#</th>
+              <th>Agency</th>
+              <th>Location</th>
+              <th>Website</th>
+              <th>Social links</th>
+              <th>Contact email</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="empty" style="display:none">No agencies match your search.</div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>About this directory.</b> Agencies, websites and social profiles were researched and verified against official sources. Some larger firms share a single global LinkedIn page across countries. Contact emails are shown <b>only where they are publicly published</b> by the agency — where a firm routes contact exclusively through a web form, the email field is left as “—”. Always confirm current details on the agency’s own website before applying.</p>
+    <div class="disc">⚠️ This is an informational reference compiled from public sources. Listing here is not an endorsement. Job seekers should never pay fees to recruiters for placement and should verify any agency independently.</div>
+  </div>
+</footer>
+
+<script>
+/* ---------- DATA ---------- */
+const DATA = {
+  "UAE": { flag:"🇦🇪", region:"GCC (Gulf)", cities:"Dubai · Abu Dhabi · Sharjah", agencies:[
+    {name:"BAC Middle East", web:"https://bacme.com/", city:"Dubai", spec:"Executive Search", li:"https://www.linkedin.com/company/bac-middle-east", email:"recruit@bacme.com"},
+    {name:"Charterhouse", web:"https://www.charterhouseme.ae/", city:"Dubai", spec:"General", li:"https://www.linkedin.com/company/charterhouse-middle-east", email:"info@charterhouse.ae"},
+    {name:"Cooper Fitch", web:"https://cooperfitch.ae/", city:"Dubai", spec:"Executive Search", li:"https://www.linkedin.com/company/cooper-fitch/"},
+    {name:"NADIA Global", web:"https://www.nadiaglobal.com/", city:"Dubai", spec:"General", li:"https://www.linkedin.com/company/nadiaglobal"},
+    {name:"Michael Page UAE", web:"https://www.michaelpage.ae/", city:"Dubai", spec:"General", li:"https://www.linkedin.com/company/michael-page", email:"clientmiddleeast@michaelpage.ae"},
+    {name:"Hays UAE", web:"https://www.hays.ae/", city:"Dubai", spec:"General", li:"https://www.linkedin.com/company/hays"},
+    {name:"Robert Half UAE", web:"https://www.roberthalf.ae/", city:"Dubai", spec:"Finance & Accounting", li:"https://www.linkedin.com/company/robert-half-international"},
+    {name:"Robert Walters Middle East", web:"https://www.robertwalters.ae/", city:"Dubai", spec:"General", li:"https://www.linkedin.com/company/robert-walters-group", email:"dubai@robertwalters.com"},
+    {name:"Adecco Middle East", web:"https://www.adecco.com/en-ae", city:"Dubai", spec:"General", li:"https://www.linkedin.com/company/adeccomiddleeast", other:"https://www.instagram.com/adeccouae/"},
+    {name:"ManpowerGroup Middle East", web:"https://www.manpowergroup.ae/", city:"Dubai", spec:"General", li:"https://www.linkedin.com/company/manpowergroup-middle-east", other:"https://www.facebook.com/ManpowerGroupMiddleEast/"},
+    {name:"Mackenzie Jones Middle East", web:"https://www.mackenziejones.com/", city:"Dubai", spec:"General", li:"https://www.linkedin.com/company/mackenzie-jones-middle-east"},
+    {name:"Inspire Selection", web:"https://www.inspireselection.com/", city:"Dubai", spec:"General", li:"https://www.linkedin.com/company/inspire-selection"},
+    {name:"Kershaw Leonard", web:"https://www.kershawleonard.net/", city:"Dubai", spec:"General", li:"https://www.linkedin.com/company/kershaw-leonard", email:"mike@kershawleonard.net"},
+    {name:"Reed Specialist Recruitment ME", web:"https://www.reedglobal.ae/", city:"Dubai", spec:"General", li:"https://www.linkedin.com/company/reed-uae", other:"https://www.facebook.com/ReedUAE/"},
+    {name:"Halian", web:"https://www.halian.com/", city:"Dubai", spec:"IT & Tech", li:"https://www.linkedin.com/company/halian/"},
+    {name:"Nathan & Nathan", web:"https://www.nathanhr.com/", city:"Dubai", spec:"General", li:"https://www.linkedin.com/company/nathanhrgroup", other:"https://www.facebook.com/nathanhrgroup/"}
+  ]},
+
+  "Saudi Arabia": { flag:"🇸🇦", region:"GCC (Gulf)", cities:"Riyadh · Jeddah · Dammam / Khobar", agencies:[
+    {name:"Cooper Fitch", web:"https://cooperfitch.ae/", city:"Riyadh", spec:"Executive Search", li:"https://www.linkedin.com/company/cooper-fitch/", other:"https://www.instagram.com/cooper.fitch/"},
+    {name:"Michael Page Saudi Arabia", web:"https://www.michaelpage.ae/", city:"Riyadh", spec:"Executive Search", li:"https://www.linkedin.com/company/michael-page"},
+    {name:"Hays Saudi Arabia", web:"https://www.hays.ae/saudi-arabia", city:"Riyadh", spec:"General"},
+    {name:"Robert Walters", web:"https://www.robertwalters.ae/", city:"Riyadh", spec:"Executive Search"},
+    {name:"Marc Ellis", web:"https://www.marc-ellis.com/saudi-arabia/", city:"Riyadh", spec:"IT & Tech", li:"https://www.linkedin.com/company/marc-ellis-consulting"},
+    {name:"TASC Outsourcing", web:"https://tascoutsourcing.sa/en", city:"Riyadh", spec:"General", li:"https://www.linkedin.com/company/tasc-outsourcing/", other:"https://www.instagram.com/tasc_outsourcing/", email:"info@tascoutsourcing.com"},
+    {name:"Mindfield Resources", web:"https://www.mindfieldresources.com/", city:"Riyadh", spec:"General", li:"https://www.linkedin.com/company/mindfield-resources", other:"https://www.facebook.com/mindfieldresources", email:"info@mindfieldresources.com"},
+    {name:"SMASCO (Saudi Manpower Solutions)", web:"https://www.smasco.com/en/", city:"Riyadh", spec:"General", li:"https://www.linkedin.com/company/saudi-manpower-services-company-smasco-/", other:"https://www.instagram.com/SMASCOBusiness/"},
+    {name:"International Recruitment Co. (IRC)", web:"https://www.irc.sa/en/", city:"Jeddah", spec:"General", li:"https://www.linkedin.com/company/ircksa/", other:"https://www.facebook.com/internationalreqruitmentcompany", email:"info-sm@irc.sa"},
+    {name:"Adecco Saudi Arabia", web:"https://www.adecco.com/en-sa", city:"Riyadh", spec:"General", email:"adeccosa.info@adecco.com"}
+  ]},
+
+  "Qatar": { flag:"🇶🇦", region:"GCC (Gulf)", cities:"Doha", agencies:[
+    {name:"Michael Page Qatar", web:"https://www.michaelpage.ae/", city:"Doha", spec:"Executive Search", li:"https://www.linkedin.com/company/michael-page", email:"clientmiddleeast@michaelpage.ae"},
+    {name:"Charterhouse", web:"https://www.charterhouseme.ae/", city:"Doha", spec:"Executive Search", li:"https://www.linkedin.com/company/charterhouse-middle-east", email:"info@charterhouse.ae"},
+    {name:"Airswift", web:"https://www.airswift.com/", city:"Doha", spec:"Oil & Gas / Energy", li:"https://www.linkedin.com/company/airswift", email:"talentacquisition@airswift.com"},
+    {name:"mselect", web:"https://www.mselect.com/", city:"Doha", spec:"General", li:"https://www.linkedin.com/company/mselectonline", email:"info@mselect.com"},
+    {name:"People Dynamics", web:"https://ppldynamics.com/", city:"Doha", spec:"Executive Search", li:"https://www.linkedin.com/company/ppldynamics", other:"https://www.instagram.com/ppldynamicsqatar/", email:"info@ppldynamics.com"},
+    {name:"B2C Solutions", web:"https://www.b2c-solutions.com/", city:"Doha", spec:"General", li:"https://www.linkedin.com/company/businesstoconsumer", other:"https://www.instagram.com/b2csolutions.qa/", email:"business@b2c-solutions.com"},
+    {name:"Nair Systems", web:"https://www.nairsystems.com/", city:"Doha", spec:"IT & Tech", li:"https://www.linkedin.com/company/nair-systems-llc", other:"https://www.facebook.com/NairSystemsLLC/", email:"info@nairsystems.com"},
+    {name:"Cooper Fitch", web:"https://cooperfitch.ae/", city:"Doha", spec:"Executive Search", li:"https://www.linkedin.com/company/cooper-fitch"},
+    {name:"SantaFe Qatar", web:"https://sfaiqatar.com/", city:"Doha", spec:"General", other:"https://www.instagram.com/sfai_qatar/", email:"info@sfaiqatar.com"},
+    {name:"Hays Qatar", web:"https://www.hays.ae/", city:"Doha", spec:"General", li:"https://www.linkedin.com/company/hays"}
+  ]},
+
+  "Kuwait": { flag:"🇰🇼", region:"GCC (Gulf)", cities:"Kuwait City · Hawally", agencies:[
+    {name:"SOS HR Solutions", web:"https://soshr.net/", city:"Kuwait City", spec:"General", li:"https://www.linkedin.com/company/sos-hr-solutions", other:"https://www.instagram.com/soshrsolutions/", email:"infosos@soshr.net"},
+    {name:"NES Fircroft Kuwait", web:"https://www.nesfircroft.com/regions/recruitment-in-middle-east/kuwait-jobs/", city:"Kuwait City", spec:"Oil & Gas / Energy", li:"https://www.linkedin.com/company/nes-fircroft"},
+    {name:"Airswift Kuwait", web:"https://www.airswift.com/about/locations/kuwait", city:"Kuwait City", spec:"Oil & Gas / Energy", li:"https://www.linkedin.com/company/airswift"},
+    {name:"NADIA Global Kuwait", web:"https://www.nadiaglobal.com/recruitment-agency-in-kuwait/", city:"Kuwait City", spec:"General", li:"https://www.linkedin.com/company/nadiaglobal/", other:"https://www.instagram.com/nadia_global/"},
+    {name:"Michael Page Kuwait", web:"https://www.michaelpage.ae/jobs/kuwait", city:"Kuwait City", spec:"Executive Search", li:"https://www.linkedin.com/company/michael-page"},
+    {name:"Al Mulla Group", web:"https://careers.almullagroup.com/", city:"Kuwait City", spec:"General", li:"https://www.linkedin.com/company/al-mulla-group"},
+    {name:"Manpower Kuwait", web:"https://manpowerkuwait.com/", city:"Kuwait City", spec:"General", li:"https://www.linkedin.com/company/manpowerkuwait"},
+    {name:"HR Plus Consultancy", web:"https://www.hr-plus.com/", city:"Kuwait City", spec:"General", li:"https://www.linkedin.com/company/hr-plus-consultancy/", other:"https://www.instagram.com/hrpluskw/"},
+    {name:"TalentScript", web:"https://talentscript.com/", city:"Kuwait City", spec:"Executive Search", li:"https://www.linkedin.com/company/talentscript", other:"https://www.instagram.com/talentscript/", email:"info@talentscript.com"},
+    {name:"Al Boraq Recruitment Company", web:"https://alboraqkw.com/", city:"Hawally", spec:"General", email:"info@alboraqkw.com"}
+  ]},
+
+  "USA": { flag:"🇺🇸", region:"Americas", cities:"Nationwide · New York · San Francisco · LA · Chicago · Boston · Austin · Seattle", agencies:[
+    {name:"Robert Half", web:"https://www.roberthalf.com/", city:"San Ramon, CA", spec:"Finance · IT · Legal · Creative", li:"https://www.linkedin.com/company/robert-half-international", in:"https://www.indeed.com/cmp/Robert-Half", other:"https://www.glassdoor.com/Overview/Working-at-Robert-Half-EI_IE3506.11,22.htm"},
+    {name:"Randstad USA", web:"https://www.randstadusa.com/", city:"Atlanta, GA", spec:"General Staffing", li:"https://www.linkedin.com/company/randstadusa", in:"https://www.indeed.com/cmp/Randstad", other:"https://www.facebook.com/RandstadUSA"},
+    {name:"Adecco USA", web:"https://www.adeccousa.com/", city:"Jacksonville, FL", spec:"General Staffing", li:"https://www.linkedin.com/company/adecco-usa-inc", in:"https://www.indeed.com/cmp/Adecco", other:"https://www.facebook.com/AdeccoUSA"},
+    {name:"ManpowerGroup", web:"https://www.manpowergroup.com/", city:"Milwaukee, WI", spec:"General Staffing", li:"https://www.linkedin.com/company/manpowergroup", in:"https://www.indeed.com/cmp/Manpower", other:"https://www.facebook.com/ManpowerGroup"},
+    {name:"Kelly Services", web:"https://www.kellyservices.com/", city:"Troy, MI", spec:"General Staffing", li:"https://www.linkedin.com/company/kellyservices", in:"https://www.indeed.com/cmp/Kelly-Services", other:"https://www.facebook.com/KellyServices"},
+    {name:"Insight Global", web:"https://insightglobal.com/", city:"Atlanta, GA", spec:"IT · Healthcare · Engineering", li:"https://www.linkedin.com/company/insight-global", in:"https://www.indeed.com/cmp/Insight-Global", other:"https://www.glassdoor.com/Overview/Working-at-Insight-Global-EI_IE266764.11,25.htm"},
+    {name:"Aerotek", web:"https://www.aerotek.com/", city:"Hanover, MD", spec:"Trades · Industrial · Engineering", li:"https://www.linkedin.com/company/aerotek", in:"https://www.indeed.com/cmp/Aerotek", other:"https://www.facebook.com/Aerotek"},
+    {name:"Actalent", web:"https://www.actalentservices.com/", city:"Hanover, MD", spec:"Engineering & Sciences", li:"https://www.linkedin.com/company/actalentservices", in:"https://www.indeed.com/cmp/Actalent"},
+    {name:"TEKsystems", web:"https://www.teksystems.com/", city:"Hanover, MD", spec:"IT & Tech", li:"https://www.linkedin.com/company/teksystems", in:"https://www.indeed.com/cmp/Teksystems", other:"https://www.facebook.com/TEKsystems"},
+    {name:"Korn Ferry", web:"https://www.kornferry.com/", city:"Los Angeles, CA", spec:"Executive Search", li:"https://www.linkedin.com/company/kornferry", in:"https://www.indeed.com/cmp/Korn-Ferry", other:"https://www.facebook.com/KornFerry"},
+    {name:"Heidrick & Struggles", web:"https://www.heidrick.com/", city:"Chicago, IL", spec:"Executive Search", li:"https://www.linkedin.com/company/heidrick-&-struggles", in:"https://www.indeed.com/cmp/Heidrick-&-Struggles"},
+    {name:"Spencer Stuart", web:"https://www.spencerstuart.com/", city:"Chicago, IL", spec:"Executive Search", li:"https://www.linkedin.com/company/spencer-stuart", other:"https://www.facebook.com/SpencerStuartInternational"},
+    {name:"Michael Page (PageGroup)", web:"https://www.michaelpage.com/", city:"New York, NY", spec:"Professional Recruitment", li:"https://www.linkedin.com/company/michael-page", in:"https://www.indeed.com/cmp/Michael-Page"},
+    {name:"Hays US", web:"https://www.hays.com/", city:"New York, NY", spec:"IT · Engineering · Construction", li:"https://www.linkedin.com/company/hays", in:"https://www.indeed.com/cmp/Hays"},
+    {name:"Aquent", web:"https://aquent.com/", city:"Boston, MA", spec:"Creative · Marketing · Design", li:"https://www.linkedin.com/company/aquent", in:"https://www.indeed.com/cmp/Aquent"},
+    {name:"Beacon Hill Staffing Group", web:"https://bhsg.com/", city:"Boston, MA", spec:"Finance · Legal · Life Sciences", li:"https://www.linkedin.com/company/beacon-hill-staffing-group", in:"https://www.indeed.com/cmp/Beacon-Hill-Staffing-Group", other:"https://www.facebook.com/BeaconHillBHSG"},
+    {name:"Kforce", web:"https://www.kforce.com/", city:"Tampa, FL", spec:"IT · Finance & Accounting", li:"https://www.linkedin.com/company/kforce", in:"https://www.indeed.com/cmp/Kforce"},
+    {name:"Apex Systems", web:"https://www.apexsystems.com/", city:"Glen Allen, VA", spec:"IT & Tech", li:"https://www.linkedin.com/company/apex-systems", in:"https://www.indeed.com/cmp/Apex-Systems"},
+    {name:"CyberCoders", web:"https://www.cybercoders.com/", city:"Irvine, CA", spec:"IT · Engineering", li:"https://www.linkedin.com/company/cybercoders", in:"https://www.indeed.com/cmp/Cybercoders"},
+    {name:"Vaco", web:"https://www.vaco.com/", city:"Brentwood, TN", spec:"Finance · IT & Digital", li:"https://www.linkedin.com/company/vaco", in:"https://www.indeed.com/cmp/Vaco"},
+    {name:"Toptal", web:"https://www.toptal.com/", city:"Nationwide / Remote", spec:"IT · Freelance Talent", li:"https://www.linkedin.com/company/toptal", in:"https://www.indeed.com/cmp/Toptal"},
+    {name:"Motion Recruitment", web:"https://motionrecruitment.com/", city:"Boston, MA", spec:"IT & Tech", li:"https://www.linkedin.com/company/motion-recruitment-partners", in:"https://www.indeed.com/cmp/Motion-Recruitment", other:"https://www.facebook.com/MotionRecruitmentPartners"},
+    {name:"Russell Tobin", web:"https://russelltobin.com/", city:"New York, NY", spec:"Professional Recruitment", li:"https://www.linkedin.com/company/russell-tobin-&-associates-llc", in:"https://www.indeed.com/cmp/Russell-Tobin"},
+    {name:"Addison Group", web:"https://addisongroup.com/", city:"Chicago, IL", spec:"Finance · IT · HR · Healthcare", li:"https://www.linkedin.com/company/addisongroup", in:"https://www.indeed.com/cmp/Addison-Group"},
+    {name:"LaSalle Network", web:"https://www.lasallenetwork.com/", city:"Chicago, IL", spec:"Finance · Tech · Admin", li:"https://www.linkedin.com/company/lasalle-network", in:"https://www.indeed.com/cmp/Lasalle-Network", other:"https://www.facebook.com/LaSalleNetwork"},
+    {name:"Mathys+Potestio", web:"https://mathys-potestio.com/", city:"Austin, TX", spec:"Creative · Marketing · Design", li:"https://www.linkedin.com/company/mathys-potestio"}
+  ]},
+
+  "Canada": { flag:"🇨🇦", region:"Americas", cities:"Toronto · Vancouver · Montreal · Calgary · Ottawa", agencies:[
+    {name:"Robert Half Canada", web:"https://www.roberthalf.com/ca/en", city:"Toronto, ON", spec:"Finance · IT · Legal · Marketing", li:"https://www.linkedin.com/company/robert-half-international", in:"https://ca.indeed.com/cmp/Robert-Half"},
+    {name:"Randstad Canada", web:"https://www.randstad.ca/", city:"Toronto, ON", spec:"General Staffing", li:"https://ca.linkedin.com/company/randstadcanada"},
+    {name:"Adecco Canada", web:"https://www.adecco.com/en-ca", city:"Toronto, ON", spec:"Industrial · Engineering · Office · Tech", li:"https://www.linkedin.com/company/adecco-canada"},
+    {name:"Hays Canada", web:"https://www.hays.ca/", city:"Toronto, ON", spec:"IT · Construction · Finance · Mining", li:"https://ca.linkedin.com/company/hays"},
+    {name:"Michael Page Canada", web:"https://www.michaelpage.ca/", city:"Toronto, ON", spec:"Professional / Executive Search", li:"https://ca.linkedin.com/company/michael-page"},
+    {name:"Drake International", web:"https://ca.drakeintl.com/", city:"Toronto, ON", spec:"General · HR Solutions", li:"https://www.linkedin.com/company/drake-international", in:"https://ca.indeed.com/cmp/Drake-International"},
+    {name:"Aplin (David Aplin Group)", web:"https://www.aplin.com/", city:"Edmonton, AB (Nationwide)", spec:"Finance · Engineering · IT · HR · Executive", li:"https://ca.linkedin.com/company/aplin-inc", in:"https://ca.indeed.com/cmp/Aplin-3"},
+    {name:"Procom", web:"https://procomservices.com/en-ca", city:"Toronto, ON", spec:"IT & Tech", li:"https://ca.linkedin.com/company/procom", in:"https://ca.indeed.com/cmp/Procom-b5a780c3"},
+    {name:"Altis Recruitment", web:"https://www.altis.com/", city:"Toronto, ON", spec:"Admin · Finance · HR · IT · Construction", li:"https://ca.linkedin.com/company/altisrecruitment"},
+    {name:"BeachHead", web:"https://www.beach-head.com/", city:"Toronto, ON", spec:"IT · Financial Services", li:"https://ca.linkedin.com/company/beachhead-inc", in:"https://ca.indeed.com/cmp/Beachhead", other:"https://www.facebook.com/BeachHeadCANADA/"},
+    {name:"Eagle Professional Resources", web:"https://www.eagleonline.com/", city:"Ottawa, ON", spec:"IT · Finance · Consulting", li:"https://ca.linkedin.com/company/eaglestaffing", in:"https://www.indeed.com/cmp/Eagle-Professional-Resources", other:"https://www.facebook.com/eaglestaffing/"},
+    {name:"Goldbeck Recruiting", web:"https://goldbeck.com/", city:"Vancouver, BC", spec:"Executive Search", li:"https://ca.linkedin.com/company/goldbeck-recruiting-inc", in:"https://www.indeed.com/cmp/Goldbeck-Recruiting-1"},
+    {name:"The Headhunters Recruitment", web:"https://www.theheadhunters.ca/", city:"Nationwide", spec:"Finance · Ops · HR · Sales · Executive", li:"https://ca.linkedin.com/company/the-headhunters"},
+    {name:"Recruiting in Motion", web:"https://recruitinginmotion.ca/", city:"Toronto, ON", spec:"Finance · IT · Sales · HR · Executive", li:"https://ca.linkedin.com/company/recruiting-in-motion"}
+  ]},
+
+  "Germany": { flag:"🇩🇪", region:"Europe", cities:"Berlin · Munich · Frankfurt · Hamburg · Düsseldorf", agencies:[
+    {name:"Hays AG (Hays Deutschland)", web:"https://www.hays.de/", city:"Mannheim", spec:"IT · Engineering · Finance", li:"https://de.linkedin.com/company/hays-ag-mannheim-hays-professional-solutions-gmbh", other:"https://www.instagram.com/hays_germany/", email:"service@hays.de"},
+    {name:"Randstad Deutschland", web:"https://www.randstad.de/", city:"Eschborn", spec:"General Staffing", li:"https://de.linkedin.com/company/randstad-deutschland"},
+    {name:"Adecco Deutschland", web:"https://www.adecco.de/", city:"Düsseldorf", spec:"General Staffing", li:"https://de.linkedin.com/company/theadeccogroup"},
+    {name:"Robert Half Deutschland", web:"https://www.roberthalf.com/de/de", city:"Frankfurt", spec:"Finance & Banking", li:"https://www.linkedin.com/company/robert-half-deutschland"},
+    {name:"Michael Page (PageGroup)", web:"https://www.michaelpage.de/", city:"Düsseldorf", spec:"Executive Search", li:"https://de.linkedin.com/company/michael-page", other:"https://www.facebook.com/michaelpagedeutschland/"},
+    {name:"Robert Walters Germany", web:"https://www.robertwalters.de/", city:"Düsseldorf", spec:"Finance · Executive Search", li:"https://www.linkedin.com/company/robert-walters", email:"frankfurt@robertwalters.com"},
+    {name:"ManpowerGroup Deutschland", web:"https://www.manpower.de/", city:"Frankfurt", spec:"General Staffing", li:"https://de.linkedin.com/company/manpowerdeutschland", xg:"https://www.xing.com/pages/manpower-deutschland", other:"https://www.facebook.com/ManpowerDeutschland"},
+    {name:"Page Personnel", web:"https://www.michaelpage.de/", city:"Düsseldorf", spec:"General Staffing", li:"https://de.linkedin.com/company/pagepersonnel"},
+    {name:"Brunel GmbH", web:"https://www.brunel.net/en/europe/germany", city:"Bremen", spec:"Engineering", li:"https://www.linkedin.com/company/brunel", in:"https://de.indeed.com/cmp/Brunel", email:"bremen.de@brunel.net"},
+    {name:"I. K. Hofmann (Hofmann Personal)", web:"https://www.hofmann.info/", city:"Nuremberg", spec:"General Staffing", li:"https://www.linkedin.com/company/hofmannpersonal", other:"https://www.facebook.com/HofmannPersonalDeutschland", email:"info@hofmann.info"},
+    {name:"Amoria Bond", web:"https://www.amoriabond.com/de/", city:"Cologne", spec:"IT · Engineering", li:"https://de.linkedin.com/company/amoria-bond"},
+    {name:"Austin Fraser", web:"https://www.austinfraser.com/branches/munich/", city:"Munich", spec:"IT & Tech", li:"https://www.linkedin.com/company/austinfraser", other:"https://www.facebook.com/AustinFraserMunichGermany/"}
+  ]},
+
+  "Switzerland": { flag:"🇨🇭", region:"Europe", cities:"Zurich · Geneva · Basel", agencies:[
+    {name:"Hays (Schweiz) AG", web:"https://www.hays.ch/en/start", city:"Zurich", spec:"General Staffing", li:"https://www.linkedin.com/company/hays", xg:"https://www.xing.com/pages/hays", email:"service@hays.ch"},
+    {name:"Adecco Switzerland", web:"https://www.adecco.com/en-ch", city:"Zurich", spec:"General Staffing", li:"https://www.linkedin.com/company/adecco", other:"https://www.facebook.com/theadeccogroup/"},
+    {name:"Robert Walters Switzerland", web:"https://www.robertwalters.ch/en/", city:"Zurich", spec:"Finance & Banking", li:"https://www.linkedin.com/company/robert-walters"},
+    {name:"Michael Page Switzerland", web:"https://www.michaelpage.ch/", city:"Zurich", spec:"General Staffing", li:"https://www.linkedin.com/company/michael-page"},
+    {name:"Robert Half Switzerland", web:"https://www.roberthalf.com/ch/en", city:"Zurich", spec:"Finance & Banking", li:"https://www.linkedin.com/company/robert-half-international", other:"https://www.instagram.com/roberthalfdach/"},
+    {name:"Manpower SA", web:"https://www.manpower.ch/en", city:"Morges", spec:"General Staffing", li:"https://www.linkedin.com/company/manpower-switzerland", other:"https://www.facebook.com/SwitzerlandManpower"},
+    {name:"Swisslinx AG", web:"https://www.swisslinx.com/", city:"Zurich", spec:"Finance & Banking", li:"https://www.linkedin.com/company/swisslinx-ag/"},
+    {name:"Coopers Group AG", web:"https://www.coopers.ch/en/home/index.php", city:"Basel", spec:"IT & Tech", li:"https://www.linkedin.com/company/coopers-group-gmbh", xg:"https://www.xing.com/pages/coopersgroupgmbh", other:"https://www.instagram.com/coopers.group/", email:"office@coopers.ch"},
+    {name:"Nicoll Curtin", web:"https://www.nicollcurtin.com/", city:"Zurich", spec:"IT & Tech", li:"https://www.linkedin.com/company/nicoll-curtin/", other:"https://twitter.com/Nicoll_Curtin"},
+    {name:"Harvey Nash AG", web:"https://www.harveynash.com/", city:"Zurich", spec:"IT & Tech", li:"https://www.linkedin.com/company/harvey-nash", other:"https://twitter.com/HarveyNash"},
+    {name:"Rocken AG", web:"https://rocken.ch/en/", city:"Zurich", spec:"General Staffing", li:"https://www.linkedin.com/company/rockenjobs/", other:"https://www.instagram.com/rocken_recruiting/", email:"info@rocken.ch"},
+    {name:"Universal-Job AG", web:"https://universaljob.ch/", city:"St. Gallen", spec:"General Staffing", li:"https://www.linkedin.com/company/universaljob", other:"https://www.facebook.com/universaljob/", email:"st.gallen@universaljob.ch"}
+  ]},
+
+  "Netherlands": { flag:"🇳🇱", region:"Europe", cities:"Amsterdam · Rotterdam · The Hague · Eindhoven · Utrecht", agencies:[
+    {name:"Randstad", web:"https://www.randstad.nl/", city:"Diemen", spec:"General Staffing", li:"https://www.linkedin.com/company/randstad-nederland/", email:"info@randstad.nl"},
+    {name:"Adecco Netherlands", web:"https://www.adecco.nl/", city:"Amsterdam", spec:"General Staffing", li:"https://www.linkedin.com/company/adecco/"},
+    {name:"Hays Netherlands", web:"https://www.hays.nl/", city:"Amsterdam", spec:"IT & Tech", li:"https://www.linkedin.com/company/hays/"},
+    {name:"Michael Page Netherlands", web:"https://www.michaelpage.nl/", city:"Amsterdam", spec:"Finance & Accounting", li:"https://www.linkedin.com/company/michael-page/"},
+    {name:"Robert Walters Netherlands", web:"https://www.robertwalters.nl/", city:"Amsterdam", spec:"Executive Search", li:"https://www.linkedin.com/company/robert-walters/"},
+    {name:"Robert Half Netherlands", web:"https://www.roberthalf.com/nl/en", city:"Amsterdam", spec:"Finance & Accounting", li:"https://www.linkedin.com/company/robert-half-international/"},
+    {name:"YER", web:"https://www.yer.nl/", city:"Amsterdam", spec:"Executive Search", li:"https://www.linkedin.com/company/yer/", email:"info@yer.nl"},
+    {name:"Undutchables", web:"https://undutchables.nl/", city:"Amstelveen", spec:"Multilingual / International", li:"https://www.linkedin.com/company/undutchables-recruitment-agency/", email:"hq@undutchables.nl"},
+    {name:"Octagon Professionals", web:"https://www.octagonpeople.com/", city:"The Hague", spec:"International HR & Recruitment", li:"https://www.linkedin.com/company/octagon-professionals/", email:"recruitment@octagon.nl"},
+    {name:"Brunel", web:"https://www.brunel.net/en/europe/the-netherlands", city:"Amsterdam", spec:"Engineering & Technical", li:"https://www.linkedin.com/company/brunel-nederland-bv/"},
+    {name:"Manpower Netherlands", web:"https://www.manpower.nl/", city:"Diemen", spec:"General Staffing", li:"https://www.linkedin.com/company/manpower-nederland/"}
+  ]},
+
+  "Ireland": { flag:"🇮🇪", region:"Europe", cities:"Dublin · Cork · Galway", agencies:[
+    {name:"Hays Ireland", web:"https://www.hays.ie/", city:"Dublin", spec:"General Staffing", li:"https://ie.linkedin.com/company/hays---recruitment-agency-dublin"},
+    {name:"Morgan McKinley", web:"https://www.morganmckinley.com/ie", city:"Cork", spec:"Finance & Accounting", li:"https://www.linkedin.com/company/morgan-mckinley/"},
+    {name:"Cpl", web:"https://www.cpl.com/ie", city:"Dublin", spec:"General Staffing", li:"https://www.linkedin.com/company/cpl/"},
+    {name:"Sigmar Recruitment", web:"https://www.sigmarrecruitment.com/", city:"Dublin", spec:"General Staffing", li:"https://www.linkedin.com/company/sigmar-recruitment/", other:"https://x.com/SigmarIrl", email:"hello@sigmar.ie"},
+    {name:"Brightwater Recruitment", web:"https://www.brightwater.ie/", city:"Dublin", spec:"Finance & Accounting", li:"https://www.linkedin.com/company/brightwater-recruitment/"},
+    {name:"FRS Recruitment", web:"https://www.frsrecruitment.com/", city:"Dublin", spec:"General Staffing", li:"https://www.linkedin.com/company/frs-recruitment/", other:"https://www.facebook.com/FRSrecruitment/", email:"info@frsrecruitment.com"},
+    {name:"Collins McNicholas", web:"https://www.collinsmcnicholas.ie/", city:"Galway", spec:"Engineering & Science", li:"https://www.linkedin.com/company/collins-mcnicholas/", email:"galway@collinsmcnicholas.ie"},
+    {name:"Robert Walters Ireland", web:"https://www.robertwalters.ie/", city:"Dublin", spec:"Executive Search", li:"https://www.linkedin.com/company/robert-walters/"},
+    {name:"Reperio Human Capital", web:"https://www.reperiohumancapital.com/", city:"Dublin", spec:"IT & Tech", li:"https://www.linkedin.com/company/reperio-human-capital-ltd/"},
+    {name:"ICDS Recruitment", web:"https://recruitment.icds.ie/", city:"Dublin", spec:"Engineering & Construction", li:"https://www.linkedin.com/company/icds-recruitment/"},
+    {name:"Matrix Recruitment Group", web:"https://www.matrixrecruitment.ie/", city:"Dublin", spec:"General Staffing", li:"https://www.linkedin.com/company/matrixrecruitmentgroup/", in:"https://ie.indeed.com/cmp/Matrix-Recruitment-Group", email:"dublin@matrixrecruitment.ie"}
+  ]},
+
+  "Italy": { flag:"🇮🇹", region:"Europe", cities:"Milan · Rome · Turin · Bologna", agencies:[
+    {name:"Adecco Italia", web:"https://www.adecco.com/it-it", city:"Milan", spec:"General Staffing", li:"https://www.linkedin.com/company/adecco"},
+    {name:"Randstad Italia", web:"https://www.randstad.it/", city:"Milan", spec:"General Staffing", li:"https://www.linkedin.com/company/randstad-italia", other:"https://www.instagram.com/randstaditalia/"},
+    {name:"Gi Group", web:"https://www.gigroup.it/", city:"Milan", spec:"General Staffing", li:"https://www.linkedin.com/company/gi-group", other:"https://www.instagram.com/gigroup_italia"},
+    {name:"ManpowerGroup Italia", web:"https://www.manpower.it/", city:"Milan", spec:"General Staffing", li:"https://www.linkedin.com/company/manpowergroup-italia", other:"https://www.facebook.com/manpower.italia"},
+    {name:"Hays Italia", web:"https://www.hays.it/", city:"Milan", spec:"IT & Tech", li:"https://www.linkedin.com/company/hays"},
+    {name:"Michael Page Italia", web:"https://www.michaelpage.it/", city:"Milan", spec:"Executive Search", li:"https://www.linkedin.com/company/michael-page"},
+    {name:"Robert Walters Italia", web:"https://www.robertwalters.it/", city:"Milan", spec:"Finance & Accounting", li:"https://www.linkedin.com/company/robert-walters"},
+    {name:"Robert Half Italia", web:"https://www.roberthalf.it/", city:"Milan", spec:"Finance & Accounting", li:"https://www.linkedin.com/company/robert-half-international"},
+    {name:"Synergie Italia", web:"https://www.synergie-italia.it/", city:"Turin", spec:"General Staffing", li:"https://www.linkedin.com/company/synergie-italia", other:"https://www.facebook.com/SynergieItalia"},
+    {name:"Umana", web:"https://www.umana.it/", city:"Bologna", spec:"General Staffing", li:"https://www.linkedin.com/company/umana-spa", other:"https://www.instagram.com/umana_spa", email:"info@umana.it"},
+    {name:"Openjobmetis", web:"https://www.openjobmetis.it/", city:"Milan", spec:"General Staffing", li:"https://www.linkedin.com/company/openjobmetis-spa", other:"https://www.instagram.com/openjobmetis_spa"},
+    {name:"Lavoropiù", web:"https://www.lavoropiu.it/", city:"Bologna", spec:"General Staffing", li:"https://www.linkedin.com/company/lavoropiu-spa", other:"https://www.instagram.com/lavoropiuspa/"}
+  ]},
+
+  "Australia": { flag:"🇦🇺", region:"Oceania", cities:"Sydney · Melbourne · Brisbane · Perth", agencies:[
+    {name:"Hays Australia", web:"https://www.hays.com.au/", city:"Sydney", spec:"General Staffing", li:"https://au.linkedin.com/company/hays"},
+    {name:"Michael Page Australia", web:"https://www.michaelpage.com.au/", city:"Sydney", spec:"Finance & Accounting", li:"https://au.linkedin.com/company/michael-page"},
+    {name:"Robert Half Australia", web:"https://www.roberthalf.com/au/en", city:"Melbourne", spec:"Finance & Accounting", li:"https://au.linkedin.com/company/robert-half-international", other:"https://www.facebook.com/roberthalfanz/"},
+    {name:"Robert Walters Australia", web:"https://www.robertwalters.com.au/", city:"Sydney", spec:"Finance & Accounting", li:"https://au.linkedin.com/company/robert-walters"},
+    {name:"Randstad Australia", web:"https://www.randstad.com.au/", city:"Sydney", spec:"General Staffing", li:"https://au.linkedin.com/company/randstad-australia-pty-ltd"},
+    {name:"Adecco Australia", web:"https://www.adecco.com/en-au", city:"Sydney", spec:"General Staffing", li:"https://au.linkedin.com/company/adecco", other:"https://www.facebook.com/adeccoaustralia/"},
+    {name:"Hudson Australia", web:"https://au.hudson.com/", city:"Sydney", spec:"General Staffing", li:"https://au.linkedin.com/company/hudson"},
+    {name:"Chandler Macleod", web:"https://www.chandlermacleod.com/", city:"Sydney", spec:"General Staffing", li:"https://au.linkedin.com/company/chandler-macleod"},
+    {name:"Talent International", web:"https://www.talentinternational.com/", city:"Melbourne", spec:"IT & Tech", li:"https://au.linkedin.com/company/talent-international"},
+    {name:"Davidson", web:"https://www.davidsonwp.com/", city:"Brisbane", spec:"Executive Search", li:"https://au.linkedin.com/company/davidsongroup"},
+    {name:"Six Degrees Executive", web:"https://www.sixdegreesexecutive.com.au/", city:"Melbourne", spec:"Executive Search", li:"https://au.linkedin.com/company/six-degrees-executive", other:"https://www.facebook.com/sixdegreesrecruiters/", email:"enquiries@sde.com.au"},
+    {name:"DFP Recruitment", web:"https://www.dfp.com.au/", city:"Melbourne", spec:"General Staffing", li:"https://au.linkedin.com/company/dfp-recruitment"}
+  ]}
+};
+
+const REGION_ORDER = ["GCC (Gulf)","Americas","Europe","Oceania"];
+
+/* Most-used / local job-search platforms per country. top:true = #1 most popular. */
+const PLATFORMS = {
+  "UAE": [
+    {name:"Bayt.com", url:"https://www.bayt.com", top:true},
+    {name:"Naukrigulf", url:"https://www.naukrigulf.com"},
+    {name:"GulfTalent", url:"https://www.gulftalent.com"},
+    {name:"LinkedIn Jobs", url:"https://www.linkedin.com/jobs"},
+    {name:"Indeed UAE", url:"https://ae.indeed.com"},
+    {name:"Dubizzle Jobs", url:"https://uae.dubizzle.com/jobs"}
+  ],
+  "Saudi Arabia": [
+    {name:"Bayt.com", url:"https://www.bayt.com", top:true},
+    {name:"Mihnati", url:"https://www.mihnati.com"},
+    {name:"GulfTalent", url:"https://www.gulftalent.com"},
+    {name:"Naukrigulf", url:"https://www.naukrigulf.com"},
+    {name:"LinkedIn Jobs", url:"https://www.linkedin.com/jobs"},
+    {name:"Indeed Saudi Arabia", url:"https://sa.indeed.com"}
+  ],
+  "Qatar": [
+    {name:"Bayt.com", url:"https://www.bayt.com", top:true},
+    {name:"GulfTalent", url:"https://www.gulftalent.com"},
+    {name:"Naukrigulf", url:"https://www.naukrigulf.com"},
+    {name:"Qatar Living Jobs", url:"https://www.qatarliving.com/jobs"},
+    {name:"LinkedIn Jobs", url:"https://www.linkedin.com/jobs"},
+    {name:"Indeed Qatar", url:"https://qa.indeed.com"}
+  ],
+  "Kuwait": [
+    {name:"Bayt.com", url:"https://www.bayt.com", top:true},
+    {name:"GulfTalent", url:"https://www.gulftalent.com"},
+    {name:"Naukrigulf", url:"https://www.naukrigulf.com"},
+    {name:"LinkedIn Jobs", url:"https://www.linkedin.com/jobs"},
+    {name:"Indeed", url:"https://www.indeed.com"}
+  ],
+  "USA": [
+    {name:"Indeed", url:"https://www.indeed.com", top:true},
+    {name:"LinkedIn Jobs", url:"https://www.linkedin.com/jobs"},
+    {name:"Glassdoor", url:"https://www.glassdoor.com"},
+    {name:"ZipRecruiter", url:"https://www.ziprecruiter.com"},
+    {name:"Monster", url:"https://www.monster.com"},
+    {name:"Dice (Tech)", url:"https://www.dice.com"}
+  ],
+  "Canada": [
+    {name:"Indeed Canada", url:"https://ca.indeed.com", top:true},
+    {name:"Job Bank (Gov of Canada)", url:"https://www.jobbank.gc.ca"},
+    {name:"LinkedIn Jobs", url:"https://www.linkedin.com/jobs"},
+    {name:"Glassdoor", url:"https://www.glassdoor.ca"},
+    {name:"Jobboom (Québec)", url:"https://www.jobboom.com"},
+    {name:"Eluta", url:"https://www.eluta.ca"}
+  ],
+  "Germany": [
+    {name:"StepStone", url:"https://www.stepstone.de", top:true},
+    {name:"Xing", url:"https://www.xing.com"},
+    {name:"Indeed Germany", url:"https://de.indeed.com"},
+    {name:"Arbeitsagentur (Federal Agency)", url:"https://www.arbeitsagentur.de"},
+    {name:"LinkedIn Jobs", url:"https://www.linkedin.com/jobs"},
+    {name:"Kununu (Reviews)", url:"https://www.kununu.com"}
+  ],
+  "Switzerland": [
+    {name:"jobs.ch", url:"https://www.jobs.ch", top:true},
+    {name:"jobup.ch (French region)", url:"https://www.jobup.ch"},
+    {name:"Xing", url:"https://www.xing.com"},
+    {name:"LinkedIn Jobs", url:"https://www.linkedin.com/jobs"},
+    {name:"Indeed Switzerland", url:"https://ch.indeed.com"},
+    {name:"JobScout24", url:"https://www.jobscout24.ch"}
+  ],
+  "Netherlands": [
+    {name:"Indeed Netherlands", url:"https://nl.indeed.com", top:true},
+    {name:"LinkedIn Jobs", url:"https://www.linkedin.com/jobs"},
+    {name:"Nationale Vacaturebank", url:"https://www.nationalevacaturebank.nl"},
+    {name:"Werk.nl (UWV / Gov)", url:"https://www.werk.nl"},
+    {name:"Intermediair", url:"https://www.intermediair.nl"},
+    {name:"Jobbird", url:"https://www.jobbird.com"}
+  ],
+  "Ireland": [
+    {name:"IrishJobs.ie", url:"https://www.irishjobs.ie", top:true},
+    {name:"Jobs.ie", url:"https://www.jobs.ie"},
+    {name:"Indeed Ireland", url:"https://ie.indeed.com"},
+    {name:"LinkedIn Jobs", url:"https://www.linkedin.com/jobs"},
+    {name:"Jobbio", url:"https://www.jobbio.com"},
+    {name:"RecruitIreland", url:"https://www.recruitireland.com"}
+  ],
+  "Italy": [
+    {name:"Indeed Italy", url:"https://it.indeed.com", top:true},
+    {name:"LinkedIn Jobs", url:"https://www.linkedin.com/jobs"},
+    {name:"InfoJobs", url:"https://www.infojobs.it"},
+    {name:"Monster Italy", url:"https://www.monster.it"},
+    {name:"Subito Lavoro", url:"https://www.subito.it"},
+    {name:"Cliccalavoro", url:"https://www.cliccalavoro.it"}
+  ],
+  "Australia": [
+    {name:"SEEK", url:"https://www.seek.com.au", top:true},
+    {name:"LinkedIn Jobs", url:"https://www.linkedin.com/jobs"},
+    {name:"Indeed Australia", url:"https://au.indeed.com"},
+    {name:"Jora", url:"https://au.jora.com"},
+    {name:"Workforce Australia (Gov)", url:"https://www.workforceaustralia.gov.au"},
+    {name:"CareerOne", url:"https://www.careerone.com.au"}
+  ]
+};
+
+/* ---------- HELPERS ---------- */
+function host(url){ try{ return new URL(url).hostname.replace(/^www\./,""); }catch(e){ return url; } }
+
+/* Only these four social platforms are shown: LinkedIn, Xing, Indeed, Instagram */
+function socialBadges(a){
+  const parts = [];
+  if(a.li) parts.push(`<a class="badge li" target="_blank" rel="noopener" href="${a.li}">in&nbsp;LinkedIn</a>`);
+  if(a.in) parts.push(`<a class="badge in" target="_blank" rel="noopener" href="${a.in}">Indeed</a>`);
+  if(a.xg) parts.push(`<a class="badge xg" target="_blank" rel="noopener" href="${a.xg}">Xing</a>`);
+  if(a.other && a.other.toLowerCase().includes("instagram"))
+    parts.push(`<a class="badge ig" target="_blank" rel="noopener" href="${a.other}">Instagram</a>`);
+  return parts.length ? `<div class="socials">${parts.join("")}</div>` : `<span class="none">—</span>`;
+}
+
+function rowHTML(a, i){
+  const email = a.email
+    ? `<a href="mailto:${a.email}">${a.email}</a>`
+    : `<span class="none">—</span>`;
+  return `<tr>
+    <td class="idx">${i+1}</td>
+    <td><div class="agency">${a.name}</div><span class="spec">${a.spec}</span></td>
+    <td class="loc">${a.city}</td>
+    <td class="web"><a target="_blank" rel="noopener" href="${a.web}">${host(a.web)}</a></td>
+    <td>${socialBadges(a)}</td>
+    <td class="email">${email}</td>
+  </tr>`;
+}
+
+/* ---------- STATE / RENDER ---------- */
+let activeCountry = "UAE";
+
+function buildTabs(){
+  const host = document.getElementById("regions");
+  host.innerHTML = "";
+  REGION_ORDER.forEach(region=>{
+    const countries = Object.keys(DATA).filter(c=>DATA[c].region===region);
+    if(!countries.length) return;
+    const col = document.createElement("div");
+    col.className = "region";
+    col.innerHTML = `<h3>${region}</h3>`;
+    const tabs = document.createElement("div");
+    tabs.className = "tabs";
+    countries.forEach(c=>{
+      const t = document.createElement("button");
+      t.className = "tab" + (c===activeCountry ? " active":"");
+      t.dataset.country = c;
+      t.innerHTML = `<span class="flag">${DATA[c].flag}</span>${c}<span class="cnt">${DATA[c].agencies.length}</span>`;
+      t.addEventListener("click", ()=>{ activeCountry=c; document.getElementById("search").value=""; renderAll(); });
+      tabs.appendChild(t);
+    });
+    col.appendChild(tabs);
+    host.appendChild(col);
+  });
+}
+
+function renderPlatforms(){
+  const list = PLATFORMS[activeCountry] || [];
+  const chips = list.map(p=>{
+    const cls = p.top ? "pchip top" : "pchip";
+    const star = p.top ? `<span class="star">★</span>` : "";
+    const tip = p.top ? ' title="Most popular in this country"' : "";
+    return `<a class="${cls}"${tip} target="_blank" rel="noopener" href="${p.url}">${star}${p.name}</a>`;
+  }).join("");
+  document.getElementById("platforms").innerHTML =
+    `<div class="pl-title">🔥 Where people job-hunt in ${activeCountry} <small>— most-used local platforms (★ = #1)</small></div>
+     <div class="pl-chips">${chips}</div>`;
+}
+
+function renderTable(){
+  const c = DATA[activeCountry];
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  document.getElementById("panelTitle").innerHTML = `${c.flag} ${activeCountry}`;
+  document.getElementById("panelCities").textContent = c.cities;
+  renderPlatforms();
+
+  let list = c.agencies;
+  if(q){
+    list = list.filter(a =>
+      a.name.toLowerCase().includes(q) ||
+      a.city.toLowerCase().includes(q) ||
+      a.spec.toLowerCase().includes(q)
+    );
+  }
+
+  const tbody = document.getElementById("tbody");
+  const empty = document.getElementById("empty");
+  tbody.innerHTML = list.map(rowHTML).join("");
+  empty.style.display = list.length ? "none" : "block";
+
+  const hint = document.getElementById("resultHint");
+  hint.textContent = q
+    ? `${list.length} of ${c.agencies.length} agencies match “${q}”`
+    : `${c.agencies.length} agencies in ${activeCountry}`;
+}
+
+function renderAll(){
+  buildTabs();
+  renderTable();
+}
+
+function init(){
+  const total = Object.values(DATA).reduce((s,c)=>s+c.agencies.length,0);
+  document.getElementById("stAgencies").textContent = total;
+  document.getElementById("stCountries").textContent = Object.keys(DATA).length;
+  document.getElementById("search").addEventListener("input", renderTable);
+  renderAll();
+}
+init();
+</script>
+</body>
+</html>
