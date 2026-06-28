@@ -4,7 +4,7 @@ A single, self-contained **static HTML page** that lists leading recruitment / s
 
 No build step, no dependencies, no server. Just open the file in a browser.
 
-> Made with ❤️ by **[Muhammad Waqar](https://www.linkedin.com/in/muhammad-waqar/)**
+> Made with ❤️ by **[Muhammad Waqar](https://www.linkedin.com/in/muhammad-waqar-dev/)**
 
 ---
 
@@ -95,8 +95,16 @@ To add a new country, add an entry to both `DATA` and `PLATFORMS` and (optionall
 
 ---
 
+## 💡 Suggestions & contributions
+
+Want another **country** added, or know a great **recruitment agency** that's missing? Suggestions are very welcome — just email me and I'll add it:
+
+📧 **[muhammad.waqar.dev@gmail.com](mailto:muhammad.waqar.dev@gmail.com?subject=Suggestion%20for%20Job%20Agencies%20Directory)**
+
+---
+
 ## 👤 Author
 
-**Muhammad Waqar** — [LinkedIn](https://www.linkedin.com/in/muhammad-waqar/)
+**Muhammad Waqar** — [LinkedIn](https://www.linkedin.com/in/muhammad-waqar-dev/)
 
 The header badge ("Made with ❤️ by Muhammad Waqar") links to the same profile.
